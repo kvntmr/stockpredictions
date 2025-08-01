@@ -1,8 +1,8 @@
-import sifinance 
+import yfinance 
 import numpy
 from scipy.interpolate import CubicSpline
 ticker = "^DJI"
-data = sifinance.download(ticker, period="14d", interval="1d")
+data = yfinance.download(ticker, period="14d", interval="1d")
 prices = data["Close"].values
 days = numpy.arange(len(prices))
 spline = CubicSpline(days, prices)
@@ -16,7 +16,7 @@ print(f"Price at t0: ${f_t0:.2f}")
 print(f"f'(t0) (velocity): {f1_t0:.2f}")
 print(f"f''(t0) (acceleration): {f2_t0:.2f}")
 
-h = 1 #Any number can go here, but how much would you trust the calculation if h is too high?
+h = 0.5 #Any number can go here, but how much would you trust the calculation if h is too high?
 predicted_price = f_t0 + f1_t0 * h + (f2_t0 / 2) * h**2
 
 print(f"Predicted price delta t: ${predicted_price:.2f}")
